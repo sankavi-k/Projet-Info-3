@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <"crash_data.h">
 
 // CREATION DE L'AVL
