@@ -24,13 +24,14 @@ typedef struct Avl{
   struct avl* fd;
 }Avl, * pavl;
 
-// permet de créer victime et ajouter à un véhicule 
+// permet de créer victime et y ajouter à un véhicule 
 Victime* creerVictime(int age, int genre, int type, int gravite);
 Victime* ajouterVictime();
 
-// permet de créer un véhicule et ajouter à un accident
+// permet de créer un véhicule et y ajouter à un accident
 Vehicule* creerVehicule(int identifiant, int cause);
 Vehicule* ajouterVehicule();
+Vehicule* rechercherVehiucle();
 
 // permet de créer l'avl et d'équilibrer l'arbre lors de l'ajout des accidents
 pAvl* RotationGauche(pAvl* a);
@@ -43,8 +44,18 @@ pAvl* equilibrerAvl(pAvl* a);
 pAvl* creerAccident(int annee, int collision_id);
 pAvl* ajouterAccident();
 
+// pour lire le fichier qui permet de mettre les informations dans l'arbre
+void lireFichierCSV();
+
 // permet de rechercher avec le nombre composé de année+collision ( représentant un accident ) dans l'avl
 pAvl* rechercheAccident(pAvl a, int ac);
 
 // permet d'afficher les informations de l'accident trouvé par la fonction rechercherAccident
 void afficherDonnees(pAVl a);
+
+// permet de libérer la mémoire 
+libererVictime();
+libererVehicule();
+libererArbre();
+
+// menu
