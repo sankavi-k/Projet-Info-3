@@ -201,10 +201,6 @@ void afficherDonnees(pAVl a);
 
 // libérer la mémoire
 
-void libererVictime();
-
-void libererVehicule();
-
 void libererAvl(pAvl a){
     if(a!=NULL){
         libererAvl(a->fg);
@@ -224,3 +220,5 @@ void libererAvl(pAvl a){
         free(a);
     }
 }
+
+// menu 
