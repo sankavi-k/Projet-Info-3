@@ -22,7 +22,7 @@ Victime* creerVictime(int a, int b, int c, int d){
   return nouveau;
 }
 
-Vehicule* creerVehicule(int veh_id, int cause){
+Vehicule* creerVehicule(const char* veh_id, int cause){
   
   Vehicule* nouveau = malloc(sizeof(Vehicule));
   
@@ -162,7 +162,8 @@ pAvl* equilibrerAvl(pAvl* a){
 }
 
 // ajouter les données fichiers dans l'arbre 
-void pAvl lireFichierCSV(Fichier);
+pAvl lireFichierCSV(char chemin_fichier){}
+
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     if((v!=NULL) && (vic!=NULL)){
         vic->suivant = v->victime;
