@@ -169,6 +169,11 @@ pAvl equilibrerAVL(pAvl a){
 }
 
 // ajouter les données fichiers dans l'arbre 
+int lireligneCSV(File* f, LigneCSV* ligne){
+	int nombre_information=fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &ligne->annee, &ligne->collision_id, &ligne->vehicule_id, &ligne->position, &ligne->type, &ligne->genre, &ligne->date_naissance, &ligne->cause);
+	return nombre_information;
+}
+
 pAvl lireFichierCSV(char chemin_fichier[]){
 	boucle jusqu'à la fin
 	// ouvrir le fichier
