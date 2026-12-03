@@ -200,7 +200,17 @@ pAvl ajouterAccident(pAvl a, const char* cle, int *h){
 		*h=0;
 		return a;
 	}
-	
+	if(*h!=0){
+		a->equilibre=a->equilibre+*h;
+		a=equilibrerAVL(a);
+		if(a->equilibre==0){
+			*h=0;
+		}
+		else{
+			*h=1;
+		}
+	}
+	return a;
 }
 	
 
