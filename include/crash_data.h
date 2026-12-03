@@ -1,3 +1,7 @@
+#ifndef CRASH_DATA_H
+#define CRASH_DATA_H
+#define SIZE 30
+
 // liste chaînée des victimes 
 typedef struct Victime{ 
   int age;
@@ -15,9 +19,9 @@ typedef struct Vehicule{
   struct Vehicule* suivant;
 }Vehicule;
 
-// représente les accidents du tableau
+// représente les accidents du tableau = noeud de l'avl
 typedef struct Avl{ 
-  int annee_collision;
+  int collision;
   Vehicule* vehicule;
   int equilibre;
   struct avl* fg
