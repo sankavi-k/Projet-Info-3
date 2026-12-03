@@ -297,7 +297,30 @@ Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule){
 
 // affichage des informations
 
-void afficherDonnees(pAVl a){}
+void afficherDonnees(pAVl a){
+
+	if(a==NULL){
+		printf("Accident non trouvé\n");
+		return;
+	}
+
+	printf("ACCIDENT %d", a->collision_annee);
+
+	Vehicule* v=a->vehicule;
+	while(v!=NULL){
+		printf("Vehicule identifiant : %s/n", v->vehicule_id);
+		printf("Type de trajet : %d/n", v->cause);
+
+		Victime* vict=v->victime;
+		while(vict!=NULL){
+			printf(" Age : %d/n", vict->age);
+			printf(" Genre : %d/n", vict->genre);
+			printf(" Gravité : %d/n", vict->gravite);
+			printf(" /n");
+			vict=vict->suivant;
+		}
+		v=v->suivant;
+}
 
 
 // libérer la mémoire
