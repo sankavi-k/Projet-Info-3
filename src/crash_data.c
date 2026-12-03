@@ -170,7 +170,7 @@ void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     }
 }
 
-Vehicule* ajouterVehicule();
+Vehicule* ajouterVehiculeAccident();
 pAvl* ajouterAccident();
 
 
