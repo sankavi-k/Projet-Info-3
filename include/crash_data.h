@@ -58,7 +58,7 @@ Vehicule* rechercherVehicule();
 void afficherDonnees(pAVl a);
 
 // libérer la mémoire
-libererVictime();
-libererVehicule();
+void libererVictime();
+void libererVehicule();
 void libererAvl(pAvl a);
 
