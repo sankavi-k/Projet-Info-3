@@ -3,9 +3,7 @@
 #include <string.h>
 #include <"crash_data.h">
 
-// CREATION DE L'AVL
-
-// ETAPE 1 : CREER LES VICTIMES, VEHICULE ET ACCIDENTS ( NOEUD DE L'AVL ) pour ensuite pouvoir mettre les données du fichier
+// permet de créer victime, véhicule et noeud
 
 Victime* creerVictime(int a, int b, int c, int d){
   
@@ -53,7 +51,7 @@ pAvl creerNoeudAvl(const char* cle){
     return nv;
 }
 
-// ETAPE 2 : LES FONCTIONS POUR EQUILIBRER L'ARBRE ET CREER UN AVL
+// équilibrage de l'avl 
 
 int max(int a, int b){
     if(a>b){
@@ -163,8 +161,8 @@ pAvl* equilibrerAvl(pAvl* a){
 	return a;
 }
 
-// ETAPE 3 : AJOUTER LES DONNEES DU FICHIER DANS L'ARBRE
-
+// ajouter les données fichiers dans l'arbre 
+void lireFichierCSV();
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     if((v!=NULL) && (vic!=NULL)){
         vic->suivant = v->victime;
@@ -172,9 +170,12 @@ void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     }
 }
 
+Vehicule* ajouterVehicule();
+pAvl* ajouterAccident();
 
 
-// ETAPE 4 : RECHERCHER L'ACCIDENT AVEC IDENTIFIANT DONNE PAR L'UTILISATEUR 
+
+// rechercher accident avec identifiant donnée par l'utilisateur 
 
 pAvl rechercheAccident( pAvl a, int ac){
 	if(a==NULL){
@@ -191,10 +192,18 @@ pAvl rechercheAccident( pAvl a, int ac){
 	}
 }
 
-// ETAPE 5 : AFFICHER TOUTES LES DONNEES LIES A L'ACCIDENTS ( liste de véhicules (+infos) et de victimes (+infos) à chaque véhicule
+Vehicule* rechercherVehicule();
+
+// affichage des informations
+
+void afficherDonnees(pAVl a);
 
 
-// ETAPE 6 : LIBERER LA MEMOIRE
+// libérer la mémoire
+
+void libererVictime();
+
+void libererVehicule();
 
 void libererAvl(pAvl a){
     if(a!=NULL){
