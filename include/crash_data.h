@@ -36,7 +36,7 @@ typedef struct {
     int type;
     int gravite;
     int genre;
-    int naissance;
+    int date_naissance;
     int cause;
 } LigneCSV;
 
