@@ -178,9 +178,14 @@ void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     }
 }
 
-void ajouterVehiculeAccident(pAvl a, Vehicule* v){}
+void ajouterVehiculeAccident(pAvl a, Vehicule* v){
+	if( (a!=NULL) && ( v!=NULL)){
+		v->suivant = a->vehicule;
+		a->vehicule = v;
+	}
+}
 pAvl ajouterAccident(pAvl a, const char* cle, int *h){}
-
+	
 
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
@@ -205,10 +210,10 @@ pAvl rechercheAccident(pAvl a, const char* cle){
 
 Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule){
 	while(v!=NULL){
-		if(strcmp(identifiant_vehicule, v->vehicule)==0){
+		if(strcmp(identifiant_vehicule, v->vehicule)==0){ // si identifiant du vehicuel trouvé et de celui cherché même
 			return v;
 		}
-		v=v->suivant;
+		v=v->suivant; // sinon passer au véhicule suivant de la liste chaînée
 	} return NULL;
 }
 
