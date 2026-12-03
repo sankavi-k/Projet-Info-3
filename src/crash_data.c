@@ -9,7 +9,7 @@
 
 Victime* creerVictime(int a, int b, int c, int d){
   
-  Victime* nv=malloc(sizeof(Victime));
+  Victime* nouveau=malloc(sizeof(Victime));
   
   if ( nv == NULL ){
     exit(1);
@@ -40,19 +40,6 @@ Vehicule* creerVehicule(int veh_id, int cause){
   return vehicule;
 }
 
-
-pAvl* creerAccident(int annee, int collision_id){
-	pAvl nouveau=malloc(sizeof(pAvl));
-	if(pAvl==NULL){
-		exit (1);
-	}
-	nouveau->annee_collision=( faire en sorte de faire annee + collision_id );
-	nouveau->vehicule=NULL;
-  	nouveau->equilibre=1;
-  	nouveau->fg=NULL;
-  	nouveau->fd=NULL;
-  	return nouveau;
-}
 
 // ETAPE 2 : LES FONCTIONS POUR EQUILIBRER L'ARBRE ET CREER UN AVL
 
