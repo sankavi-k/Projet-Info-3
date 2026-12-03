@@ -203,7 +203,14 @@ pAvl rechercheAccident(pAvl a, const char* cle){
     }
 }
 
-Vehicule* rechercherVehicule(Vehicule* v, const char* cle){}
+Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule){
+	while(v!=NULL){
+		if(strcmp(identifiant_vehicule, v->vehicule)==0){
+			return v;
+		}
+		v=v->suivant;
+	} return NULL;
+}
 
 // affichage des informations
 
