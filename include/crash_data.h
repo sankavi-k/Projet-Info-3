@@ -30,7 +30,7 @@ typedef struct Avl{
 
 // permet de créer victime et y ajouter à un véhicule 
 Victime* creerVictime(int age, int genre, int type, int gravite);
-Victime* ajouterVictime();
+void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
 
 // permet de créer un véhicule et y ajouter à un accident
 Vehicule* creerVehicule(int identifiant, int cause);
@@ -38,6 +38,10 @@ Vehicule* ajouterVehicule();
 Vehicule* rechercherVehiucle();
 
 // permet de créer l'avl et d'équilibrer l'arbre lors de l'ajout des accidents
+int max(int a, int b);
+int min(int a, int b);
+int minn(int a, int b, int c);
+int maxx(int a, int b, int c)
 pAvl* RotationGauche(pAvl* a);
 pAvl* RotationDroite(pAvl* a);
 pAvl* DoubleRotationGauche(pAvl* a);
@@ -45,7 +49,7 @@ pAvl* DoubleRotationDroite(pAvl* a);
 pAvl* equilibrerAvl(pAvl* a);
 
 // permet de créer un accident et ajouter dans l'avl
-pAvl* creerAccident(int annee, int collision_id);
+pAvl creerNoeudAvl(const char* cle);
 pAvl* ajouterAccident();
 
 // pour lire le fichier qui permet de mettre les informations dans l'arbre
@@ -60,6 +64,5 @@ void afficherDonnees(pAVl a);
 // permet de libérer la mémoire 
 libererVictime();
 libererVehicule();
-libererArbre();
-
+void libererAvl(pAvl a);
 // menu
