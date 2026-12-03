@@ -187,14 +187,14 @@ void ajouterVehiculeAccident(pAvl a, Vehicule* v){
 pAvl ajouterAccident(pAvl a, const char* cle, int *h){
 	if(a==NULL){
 		*h=1;
-		return creerArbre(e);
+		return creerNoeudAvl(cle);
 	}
-	else if(e<a->element){
-		a->fg=ajouterAccident(a->fg, e, h);
+	else if(strcmp(cle, a->collision) < 0){
+		a->fg=ajouterAccident(a->fg, cle, h);
 		*h=-*h;
 	}
-	else if(e>a->element){
-		a->fd=ajouterAccident(a->fd, e, h);
+	else if(strcmp(cle, a->collision) > 0){
+		a->fd=ajouterAccident(a->fd, cle, h);
 	}
 	else{
 		*h=0;
