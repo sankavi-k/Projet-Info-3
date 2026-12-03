@@ -45,20 +45,20 @@ pAvl* DoubleRotationDroite(pAvl* a);
 pAvl* equilibrerAvl(pAvl* a);
 
 // ajouter les données fichiers dans l'arbre 
-void lireFichierCSV();
+-----------------------------------void lireFichierCSV();
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
-Vehicule* ajouterVehicule();
-pAvl* ajouterAccident();
+-----------------------------------Vehicule* ajouterVehicule();
+-----------------------------------pAvl* ajouterAccident();
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
-pAvl rechercheAccident( pAvl a, int ac);
-Vehicule* rechercherVehicule();
+pAvl rechercheAccident( pAvl a, int ac );
+-----------------------------------Vehicule* rechercherVehicule();
 
 // affichage des informations
-void afficherDonnees(pAVl a);
+-----------------------------------void afficherDonnees(pAVl a);
 
 // libérer la mémoire
-void libererVictime();
-void libererVehicule();
 void libererAvl(pAvl a);
+
+-----------------------------------// main à mettre après dans le main 
 
