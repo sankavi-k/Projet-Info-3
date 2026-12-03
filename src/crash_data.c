@@ -171,8 +171,9 @@ pAvl equilibrerAVL(pAvl a){
 // ajouter les données fichiers dans l'arbre 
 pAvl lireFichierCSV(char chemin_fichier[]){
 	boucle jusqu'à la fin
-	// lire une ligne 
-	// prendre les informations
+	// ouvrir le fichier
+	// fonction de construction de l'avl
+	// lire le fichier et prendre les 9 informations d'une ligne
 	// rechercher accident : si y a ok sinon créer et ajouter
 	// rechercher véhicule : si y a ok sinon créer et ajouter
 	// créer ajouter victime
