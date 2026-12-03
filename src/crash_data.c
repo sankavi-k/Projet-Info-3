@@ -184,7 +184,24 @@ void ajouterVehiculeAccident(pAvl a, Vehicule* v){
 		a->vehicule = v;
 	}
 }
-pAvl ajouterAccident(pAvl a, const char* cle, int *h){}
+pAvl ajouterAccident(pAvl a, const char* cle, int *h){
+	if(a==NULL){
+		*h=1;
+		return creerArbre(e);
+	}
+	else if(e<a->element){
+		a->fg=ajouterAccident(a->fg, e, h);
+		*h=-*h;
+	}
+	else if(e>a->element){
+		a->fd=ajouterAccident(a->fd, e, h);
+	}
+	else{
+		*h=0;
+		return a;
+	}
+	
+}
 	
 
 
