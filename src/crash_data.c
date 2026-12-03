@@ -320,6 +320,7 @@ void afficherDonnees(pAVl a){
 			vict=vict->suivant;
 		}
 		v=v->suivant;
+	}
 }
 
 
