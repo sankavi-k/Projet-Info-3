@@ -190,16 +190,16 @@ pAvl rechercheAccident(pAvl a, const char* cle){
         return NULL;
     }
 
-    else if(strcmp(cle, a->collision) == 0){ // pareil
+    else if(strcmp(cle, a->collision) == 0){ // pareil=trouvé donc retourne adresse
         return a;
     }
 
-    else if(strcmp(cle, a->collision) < 0){ // premier inferieur à deuxième
+    else if(strcmp(cle, a->collision) < 0){ // premier inferieur à deuxième donc chercher dans sous arbre gauche
         return rechercheAccident(a->fg, cle);
     }
 
     else{
-        return rechercheAccident(a->fd, cle); // permier superieur à deuxième
+        return rechercheAccident(a->fd, cle); // permier superieur à deuxième donc cherche dans sous arbre droit
     }
 }
 
