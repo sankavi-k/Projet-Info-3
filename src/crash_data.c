@@ -169,7 +169,13 @@ pAvl equilibrerAVL(pAvl a){
 }
 
 // ajouter les données fichiers dans l'arbre 
-pAvl lireFichierCSV(char chemin_fichier[]){}
+pAvl lireFichierCSV(char chemin_fichier[]){
+	// lire une ligne 
+	// prendre les informations
+	// rechercher accident : si y a ok sinon créer et ajouter
+	// rechercher véhicule : si y a ok sinon créer et ajouter
+	// créer ajouter victime
+}
 
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     if((v!=NULL) && (vic!=NULL)){
