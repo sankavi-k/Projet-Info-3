@@ -28,16 +28,12 @@ typedef struct Avl{
   struct avl* fd;
 }Avl, * pavl;
 
-// permet de créer victime et y ajouter à un véhicule 
-Victime* creerVictime(int age, int genre, int type, int gravite);
-void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
+// permet de créer victime, véhicule et noeud
+Victime* creerVictime(int a, int b, int c, int d);
+Vehicule* creerVehicule(int veh_id, int cause);
+pAvl creerNoeudAvl(const char* cle);
 
-// permet de créer un véhicule et y ajouter à un accident
-Vehicule* creerVehicule(int identifiant, int cause);
-Vehicule* ajouterVehicule();
-Vehicule* rechercherVehiucle();
-
-// permet de créer l'avl et d'équilibrer l'arbre lors de l'ajout des accidents
+// équilibrage de l'avl 
 int max(int a, int b);
 int min(int a, int b);
 int minn(int a, int b, int c);
@@ -48,21 +44,21 @@ pAvl* DoubleRotationGauche(pAvl* a);
 pAvl* DoubleRotationDroite(pAvl* a);
 pAvl* equilibrerAvl(pAvl* a);
 
-// permet de créer un accident et ajouter dans l'avl
-pAvl creerNoeudAvl(const char* cle);
+// ajouter les données fichiers dans l'arbre 
+void lireFichierCSV();
+void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
+Vehicule* ajouterVehicule();
 pAvl* ajouterAccident();
 
-// pour lire le fichier qui permet de mettre les informations dans l'arbre
-void lireFichierCSV();
+// rechercher accident avec identifiant donnée par l'utilisateur 
+pAvl rechercheAccident( pAvl a, int ac);
+Vehicule* rechercherVehicule();
 
-// permet de rechercher avec le nombre composé de année+collision ( représentant un accident ) dans l'avl
-pAvl* rechercheAccident(pAvl a, int ac);
-
-// permet d'afficher les informations de l'accident trouvé par la fonction rechercherAccident
+// affichage des informations
 void afficherDonnees(pAVl a);
 
-// permet de libérer la mémoire 
+// libérer la mémoire
 libererVictime();
 libererVehicule();
 void libererAvl(pAvl a);
-// menu
+
