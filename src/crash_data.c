@@ -141,7 +141,7 @@ pAvl DoubleRotationDroite(pAvl a){
   return RotationDroite(a);
 }
 
-pAvl* equilibrerAvl(pAvl* a){
+pAvl equilibrerAvl(pAvl a){
 	if(a->equilibre>=2){ // pour sous arbre droit plus profond
 		if(a->fd->equilibre>=0){
 			return RotationGauche(a);
