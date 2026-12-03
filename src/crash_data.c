@@ -56,6 +56,48 @@ pAvl* creerAccident(int annee, int collision_id){
 
 // ETAPE 2 : LES FONCTIONS POUR EQUILIBRER L'ARBRE ET CREER UN AVL
 
+int max(int a, int b){
+    if(a>b){
+        return a;
+    }
+    return b;
+}
+
+int min(int a, int b){
+    if(a<b){
+        return a;
+    }
+    return b;
+}
+
+int minn(int a, int b, int c){
+    int min = a;
+    if(a <= b){
+        min = a;
+    }
+    else{
+        min = b;
+    }
+    if(min > c){
+        min = c;
+    }
+    return min;
+}
+
+int maxx(int a, int b, int c){
+    int max = a;
+    if(a >= b){
+        max = a;
+    }
+    else{
+        max = b;
+    }
+    if(max < c){
+        max = c;
+    }
+    return max;
+}
+
 pAvl RotationGauche(pAvl a){
   if(a==NULL){
     exit(1);
