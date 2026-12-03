@@ -9,9 +9,9 @@
 
 Victime* creerVictime(int a, int b, int c, int d){
   
-  Victime* nouveau=malloc(sizeof(Victime));
+  Victime* nv=malloc(sizeof(Victime));
   
-  if ( nouveau == NULL ){
+  if ( nv == NULL ){
     exit(1);
   }
   
@@ -24,18 +24,18 @@ Victime* creerVictime(int a, int b, int c, int d){
   return nouveau;
 }
 
-Vehicule* creerVehicule(int identifiant, int cause){
+Vehicule* creerVehicule(int veh_id, int cause){
   
-  Vehicule* vehicule=malloc(sizeof(Vehicule));
+  Vehicule* nouveau = malloc(sizeof(Vehicule));
   
-  if(vehicule==NULL){
+  if(nouveau==NULL){
     exit(1);
   }
   
-  vehicule->vehicule_id=identifiant;
-  vehicule->cause=cause;
-  vehicule->victime=NULL;
-  vehicule->suivant=NULL;
+  nouveau->vehicule_id=vehicule_id;
+  nouveau->cause=cause;
+  nouveau->victime=NULL;
+  nouveau->suivant=NULL;
   
   return vehicule;
 }
@@ -129,25 +129,31 @@ pAvl RotationDroite(pAvl a){
 }
 
 pAvl DoubleRotationGauche(pAvl a){
-  a->fd = rotationDroite(a->fd);
-  return rotationGauche(a);
+  if(a == NULL){
+      exit(1);
+  }
+  a->fd = RotationDroite(a->fd);
+  return RotationGauche(a);
 }
 
 pAvl DoubleRotationDroite(pAvl a){
-  a->fg = rotationGauche(a->fg);
-  return rotationDroite(a);
+  if(a == NULL){
+      exit(1);
+  }
+  a->fg = RotationGauche(a->fg);
+  return RotationDroite(a);
 }
 
 pAvl* equilibrerAvl(pAvl* a){
-	if(a->equilibre>=2){
+	if(a->equilibre>=2){ // pour sous arbre droit plus profond
 		if(a->fd->equilibre>=0){
-			return DoubleRotationGauche(a);
+			return RotationGauche(a);
 		}
 		else{
 			return DoubleRotationGauche(a);
 		}
 	}
-	else if(a->equilibre<=-2){
+	else if(a->equilibre<=-2){ // pour sous arbre gauche plus profond
 		if(a->fg->equilibre<=0){
 			return RotationDroite(a);
 		}
@@ -160,9 +166,25 @@ pAvl* equilibrerAvl(pAvl* a){
 
 // ETAPE 3 : AJOUTER LES DONNEES DU FICHIER DANS L'ARBRE
 
+void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
+    if((v!=NULL) && (vic!=NULL)){
+        vic->suivant = v->victime;
+        v->victime = vic;
+    }
+}
 
-
-
+pAvl creerNoeudAvl(const char* cle){
+    pAvl nv = malloc(sizeof(Avl));
+    if(nv==NULL){
+        exit(1);
+    }
+    nv->collision_id = 0;
+    nv->vehicule=NULL;
+    nv->equilibre=0;
+    nv->fg=NULL;
+    nv->fd=NULL;
+    return nv;
+}
 
 // ETAPE 4 : RECHERCHER L'ACCIDENT AVEC IDENTIFIANT DONNE PAR L'UTILISATEUR 
 
@@ -184,6 +206,24 @@ pAvl rechercheAccident( pAvl a, int ac){
 // ETAPE 5 : AFFICHER TOUTES LES DONNEES LIES A L'ACCIDENTS ( liste de véhicules (+infos) et de victimes (+infos) à chaque véhicule
 
 
+// ETAPE 6 : LIBERER LA MEMOIRE
 
-
-
+void libererAvl(pAvl a){
+    if(a!=NULL){
+        libererAvl(a->fg);
+        libererAvl(a->fd);
+        Vehicule* veh = a->vehicule;
+        while(veh!=NULL){
+            Vehicule* tempV = veh;
+            Victime* vic = veh->victime;
+            while(vic!=NULL){
+                Victime* tempVic = vic;
+                vic = vic->suivant;
+                free(tempVic);
+            }
+            veh = veh->suivant;
+            free(tempV);
+        }
+        free(a);
+    }
+}
