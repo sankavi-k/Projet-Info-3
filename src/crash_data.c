@@ -162,7 +162,7 @@ pAvl* equilibrerAvl(pAvl* a){
 }
 
 // ajouter les données fichiers dans l'arbre 
-void lireFichierCSV();
+void pAvl lireFichierCSV(Fichier);
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     if((v!=NULL) && (vic!=NULL)){
         vic->suivant = v->victime;
@@ -170,8 +170,8 @@ void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     }
 }
 
-Vehicule* ajouterVehiculeAccident();
-pAvl* ajouterAccident();
+void ajouterVehiculeAccident(pAvl a, Vehicule* v){}
+pAvl* ajouterAccident(pAvl a, int *h){}
 
 
 
@@ -192,11 +192,11 @@ pAvl rechercheAccident( pAvl a, int ac){
 	}
 }
 
-Vehicule* rechercherVehicule();
+Vehicule* rechercherVehicule(Vehicule* v, const char* cle){}
 
 // affichage des informations
 
-void afficherDonnees(pAVl a);
+void afficherDonnees(pAVl a){}
 
 
 // libérer la mémoire
