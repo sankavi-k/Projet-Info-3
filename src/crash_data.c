@@ -40,6 +40,18 @@ Vehicule* creerVehicule(int veh_id, int cause){
   return vehicule;
 }
 
+pAvl creerNoeudAvl(const char* cle){
+    pAvl nv = malloc(sizeof(Avl));
+    if(nv==NULL){
+        exit(1);
+    }
+    nv->collision_id = 0;
+    nv->vehicule=NULL;
+    nv->equilibre=0;
+    nv->fg=NULL;
+    nv->fd=NULL;
+    return nv;
+}
 
 // ETAPE 2 : LES FONCTIONS POUR EQUILIBRER L'ARBRE ET CREER UN AVL
 
@@ -160,18 +172,7 @@ void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     }
 }
 
-pAvl creerNoeudAvl(const char* cle){
-    pAvl nv = malloc(sizeof(Avl));
-    if(nv==NULL){
-        exit(1);
-    }
-    nv->collision_id = 0;
-    nv->vehicule=NULL;
-    nv->equilibre=0;
-    nv->fg=NULL;
-    nv->fd=NULL;
-    return nv;
-}
+
 
 // ETAPE 4 : RECHERCHER L'ACCIDENT AVEC IDENTIFIANT DONNE PAR L'UTILISATEUR 
 
