@@ -67,10 +67,10 @@ pAvl rechercheAccident( pAvl a, int cle );
 Vehicule* rechercherVehicule(Vehicule* v, int cle);
 
 // affichage des informations
------------------------------------void afficherDonnees(pAVl a);
+void afficherDonnees(pAVl a);
 
 // libérer la mémoire
 void libererAvl(pAvl a);
 
 -----------------------------------// main à mettre après dans le main 
-
+-----------------------------------// menu
