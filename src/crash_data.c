@@ -168,22 +168,59 @@ pAvl equilibrerAVL(pAvl a){
     return a;
 }
 
-// ajouter les données fichiers dans l'arbre 
+// sauvegarde des 9 informations
 int lireligneCSV(File* f, LigneCSV* ligne){
 	int nombre_information=fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &ligne->annee, &ligne->collision_id, &ligne->vehicule_id, &ligne->position, &ligne->type, &ligne->genre, &ligne->date_naissance, &ligne->cause);
 	return nombre_information;
 }
 
-pAvl lireFichierCSV(char chemin_fichier[]){
-	boucle jusqu'à la fin
-	// ouvrir le fichier
-	// fonction de construction de l'avl
-	// lire le fichier et prendre les 9 informations d'une ligne
-	// rechercher accident : si y a ok sinon créer et ajouter
-	// rechercher véhicule : si y a ok sinon créer et ajouter
-	// créer ajouter victime
-	// fermer le fichier contenant les informations et retrourner l'avl créer
+// met les informations dans l'avl
+pAvl traiter_Victime(pAvl a, LigneCSV ligne){
+	int cle;
+	sprintf(cle, "%d%d", l.annee, l.collision_id);
+	// accident
+	pAvl avl = rechercherAccident(a, cle, &h);// d'ou vient le h ?
+	if(avl==NULL){
+		int h=0;
+		créernoeudAVL ??
+		a=ajouterAccident(a, cle, &h);
+		avl=rechercheAccident(a, cle);
+	}
+	// vehicule
+	Vehicule* v=rechercherVehicule(a->vehicule, l.vehicule_id);
+	if(v==NULL){
+		v=creerVehiculeA(l.vehicule_id, l.cause);
+		ajouterVehiculeAccident(a,v);
+	}
+	else if(v->cause<=0 && l.cause>0){
+		v->cause=l.cause;
+	}
+	// victime
+	
+	int age;
+	if(l.date_naissance>0){
+		age=l.annee-l.date_naissance;
+	}
+	Victime* victime=creerVictime(age,l.genre, l.type, l.gravite);
+	ajouterVictimeVehicule(v, victime);
+	return a
 }
+
+// répète le processus pour tout le fichier
+pAvl constructionAVL(File* f){
+	pAvl a= NULL;
+	LigneCSV ligne;
+	int information;
+	while( (information=lireligneCSV(f, &ligne) == 9 ){
+		a=traiterVictime(a, ligne);
+	}
+	return a;
+}
+
+// rassemble toutes les fonctions et passer de fichier à avl
+pAvl lecture_fichier(){
+}
+
 
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
     if((v!=NULL) && (vic!=NULL)){
@@ -286,3 +323,5 @@ void libererAvl(pAvl a){
 }
 
 // menu 
+// main
+
