@@ -24,9 +24,9 @@ typedef struct Avl{
   char collision[SIZE];
   Vehicule* vehicule;
   int equilibre;
-  struct avl* fg
-  struct avl* fd;
-}Avl, * pavl;
+  struct Avl* fg
+  struct Avl* fd;
+}Avl, * pAvl;
 
 // permet de créer victime, véhicule et noeud
 Victime* creerVictime(int a, int b, int c, int d);
@@ -38,11 +38,11 @@ int max(int a, int b);
 int min(int a, int b);
 int minn(int a, int b, int c);
 int maxx(int a, int b, int c)
-pAvl* RotationGauche(pAvl* a);
-pAvl* RotationDroite(pAvl* a);
-pAvl* DoubleRotationGauche(pAvl* a);
-pAvl* DoubleRotationDroite(pAvl* a);
-pAvl* equilibrerAvl(pAvl* a);
+pAvl RotationGauche(pAvl a);
+pAvl RotationDroite(pAvl a);
+pAvl DoubleRotationGauche(pAvl a);
+pAvl DoubleRotationDroite(pAvl a);
+pAvl equilibrerAvl(pAvl a);
 
 // ajouter les données fichiers dans l'arbre 
 -----------------------------------pAvl lireFichierCSV(char chemin_fichier);
