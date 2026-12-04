@@ -1,6 +1,9 @@
 #ifndef CRASH_DATA_H
 #define CRASH_DATA_H
 #define SIZE 30
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 // liste chaînée des victimes 
 typedef struct Victime{ 
