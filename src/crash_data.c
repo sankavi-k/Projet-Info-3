@@ -42,16 +42,12 @@ Vehicule* creerVehicule(const char* veh_id, int cause){
   return nouveau;
 }
 
-pAvl creerNoeudAvl(const char* cle){
-	if(cle == NULL || strlen(cle) >= SIZE){
-        fprintf(stderr, "Cle accident invalide\n");
-        exit(1);
-    }
+pAvl creerNoeudAvl(long long cle){
     pAvl nv = malloc(sizeof(Avl));
     if(nv==NULL){
         exit(1);
     }
-    strcpy(nv->collision, cle);
+    nv->collision_annee=cle;
     nv->vehicule=NULL;
     nv->equilibre=0;
     nv->fg=NULL;
