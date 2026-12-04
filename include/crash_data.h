@@ -13,7 +13,7 @@ typedef struct Victime{
 
 // liste chaînée des véhicules
 typedef struct Vehicule{ 
-  char* vehicule_id;
+  char* vehicule_id[SIZE];
   int cause;
   Victime* victime;
   struct Vehicule* suivant;
@@ -21,7 +21,7 @@ typedef struct Vehicule{
 
 // représente les accidents du tableau = noeud de l'avl
 typedef struct Avl{ 
-  int collision_annee;
+  long long collision_annee;
   Vehicule* vehicule;
   int equilibre;
   struct Avl* fg
@@ -31,7 +31,7 @@ typedef struct Avl{
 typedef struct {
     int annee;
     int collision_id;
-    char* vehicule_id;
+    char vehicule_id[SIZE];
     int position;
     int type;
     int gravite;
@@ -42,8 +42,8 @@ typedef struct {
 
 // permet de créer victime, véhicule et noeud
 Victime* creerVictime(int a, int b, int c, int d);
-Vehicule* creerVehicule(int veh_id, int cause);
-pAvl creerNoeudAvl(int cle);
+Vehicule* creerVehicule(const char* veh_id, int cause);
+pAvl creerNoeudAvl(long long cle);
 
 // équilibrage de l'avl 
 int max(int a, int b);
@@ -57,14 +57,18 @@ pAvl DoubleRotationDroite(pAvl a);
 pAvl equilibrerAvl(pAvl a);
 
 // ajouter les données fichiers dans l'arbre 
------------------------------------pAvl lireFichierCSV(char chemin_fichier);
+pAvl lecture_fichier(const char* nomFichier);
+int lireligneCSV(FILE* f, LigneCSV* ligne);
+pAvl traiter_Victime(pAvl a, LigneCSV l);
+pAvl constructionAVL(FILE* f)
+
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
 void ajouterVehiculeAccident(pAvl a, Vehicule* v);
-pAvl* ajouterAccident(pAvl a, int *h);
+pAvl* ajouterAccident(pAvl a, long long cle, int *h);
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
-pAvl rechercheAccident( pAvl a, int cle );
-Vehicule* rechercherVehicule(Vehicule* v, int cle);
+pAvl rechercheAccident( pAvl a, long long cle );
+Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule);
 
 // affichage des informations
 void afficherDonnees(pAVl a);
@@ -72,5 +76,4 @@ void afficherDonnees(pAVl a);
 // libérer la mémoire
 void libererAvl(pAvl a);
 
------------------------------------// main à mettre après dans le main 
------------------------------------// menu
+#endif
