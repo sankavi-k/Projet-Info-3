@@ -21,61 +21,39 @@ Le projet dispose d'un `Makefile` permettant d'automatiser la compilation et le 
   ```bash
   make
 
-Nettoyer les fichiers objets et l'exécutable :
+---
 
-Bash
-make clean
-Recompiler intégralement le projet :
+## Format des données CSV attendues
 
-Bash
-make rebuild
-La compilation génère l'exécutable crashTech (ou crashTech.exe sous Windows) à la racine du projet.
+Le programme prend en entrée un fichier `.csv` (séparateur `;`) contenant **9 colonnes** par ligne (chaque ligne représentant une personne impliquée dans un accident) :
 
-Exécution et utilisation
-Le programme s'exécute en ligne de commande en précisant obligatoirement deux arguments : le mode de traitement souhaité et le chemin vers le fichier de données .csv.
+| Colonne | Nom | Valeurs et signification |
+| :--- | :--- | :--- |
+| 1 | `year` | Année de l'accident (de `2005` à `2024`) |
+| 2 | `collision_id` | Numéro d'identification unique de l'accident pour l'année |
+| 3 | `vehicle_id` | Identifiant du véhicule impliqué (ex. `A01`, `B02`, `1`) |
+| 4 | `location` | Emplacement dans le véhicule (`1` : conducteur, `2` : passager avant, `10` : piéton, autre) |
+| 5 | `user_type` | Catégorie d'usager (`1` : conducteur, `2` : passager, `3` : piéton) |
+| 6 | `severity` | Gravité (`1` : indemne, `2` : tué, `3` : blessé grave, `4` : blessé léger) |
+| 7 | `gender` | Genre (`1` : masculin, `2` : féminin, autre si non renseigné) |
+| 8 | `birth_year` | Année de naissance de la personne |
+| 9 | `purpose` | Motif du trajet (`-1`/`0` : non renseigné, `1` : domicile-travail, `2` : domicile-école, `3` : courses, `4` : déplacement pro, `5` : loisirs, `6+` : autre) |
 
-Bash
-./crashTech <MODE> <chemin_vers_fichier.csv>
-Les 3 modes disponibles :
-YEAR_DATA (Statistiques par année)
+---
 
-Bash
-./crashTech YEAR_DATA data.csv
-Stocke les données dans un tableau statique de 20 cases (années 2005 à 2024).
+## Détails des menus interactifs
 
-Permet de consulter via un menu interactif le nombre total d'accidents ainsi que la répartition par gravité (indemnes, tués, blessés graves, blessés légers) pour une année donnée, ainsi que la pire et la meilleure année.
+* **En mode `YEAR_DATA` :**
+  * Saisissez une année entre **2005** et **2024** pour afficher le bilan complet (total d'accidents, indemnes, tués, blessés graves et légers).
+  * Saisissez **`0`** pour quitter le programme.
+* **En mode `AGE_DATA` :**
+  * **Option `1` :** Affiche la pyramide des âges complète (répartition par genre et type d'usager pour chaque âge de `0` à `120` ans).
+  * **Option `2` :** Permet de filtrer l'affichage par genre (`0` : Tous, `1` : Homme, `2` : Femme) et par type d'usager (`0` : Tous, `1` : Conducteur, `2` : Passager, `3` : Piéton).
+  * **Option `0` :** Quitte le programme.
+* **En mode `CRASH_DATA` :**
+  * Entrez d'abord l'**année** de l'accident (ou `0` pour quitter), puis son **numéro de collision (`collision_id`)**.
+  * Le programme affiche chaque véhicule impliqué, son motif de trajet, ainsi que la liste détaillée de toutes les victimes associées (âge, genre, gravité).
 
-AGE_DATA (Pyramide des âges)
+---
 
-Bash
-./crashTech AGE_DATA data.csv
-Utilise une liste chaînée triée par âge pour calculer les statistiques des victimes.
-
-Permet d'afficher la répartition par âge selon le genre (Hommes / Femmes) et le type d'usager (Conducteur, Passager, Piéton), avec la possibilité d'appliquer des filtres ciblés.
-
-CRASH_DATA (Recherche d'un accident précis)
-
-Bash
-./crashTech CRASH_DATA data.csv
-Charge l'ensemble des accidents dans un arbre AVL équilibré (trié par année et numéro de collision collision_id) pour une recherche rapide.
-
-Chaque nœud d'accident contient une liste chaînée des véhicules impliqués (et leur type de trajet), chacun pointant vers la liste chaînée de ses victimes (âge, genre, gravité).
-
-Architecture du projet
-Plaintext
-projet_accident/
-├── include/
-│   ├── age_data.h      # Structures et prototypes pour la pyramide des âges (liste chaînée)
-│   ├── crash_data.h    # Structures et prototypes pour la recherche d'accidents (AVL)
-│   ├── interface.h     # Gestion des arguments et aiguillage des menus
-│   └── year_data.h     # Structures et prototypes pour les statistiques annuelles (tableau)
-├── src/
-│   ├── age_data.c      # Implémentation du mode AGE_DATA
-│   ├── crash_data.c    # Implémentation de l'AVL et des listes chaînées véhicules/victimes
-│   ├── interface.c     # Parsing CSV et interface utilisateur en ligne de commande
-│   ├── main.c          # Point d'entrée du programme
-│   └── year_data.c     # Implémentation du mode YEAR_DATA et des bonus (pire/meilleure année)
-├── Makefile            # Script de compilation automatique
-└── README.md           # Documentation du projet
-Auteurs
 Projet réalisé en trinôme — CY Tech Pré-ING2 (2026-2027)
