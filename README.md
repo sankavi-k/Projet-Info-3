@@ -1,6 +1,6 @@
 # Projet Crash Tech — Analyse des accidents de la route en France (2005-2024)
 
-Programme développé en langage C dans le cadre du cursus **Pré-ING2 (CY Tech)** permettant d'analyser, filtrer et consulter des statistiques sur les accidents corporels de la circulation routière survenus en France entre **2005 et 2024** à partir des données réelles de l'ONISR.
+Ce programme est développé en langage C dans le cadre du cursus **Pré-ING2 (CY Tech)** permettant d'analyser, filtrer et consulter des statistiques sur les accidents corporels de la circulation routière survenus en France entre **2005 et 2024** à partir des données réelles de l'ONISR.
 
 ---
 
