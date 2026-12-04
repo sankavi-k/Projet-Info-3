@@ -7,7 +7,7 @@ Programme développé en langage C dans le cadre du cursus **Pré-ING2 (CY Tech)
 ## 1. Prérequis et organisation des fichiers
 
 Avant de compiler, assurez-vous de disposer des éléments suivants :
-* Un compilateur C supportant la norme **C99** (`gcc`)
+* Un compilateur C standard (`gcc`)
 * L'utilitaire **`make`** (ou `mingw32-make` sous Windows)
 * Un fichier de données au format **`.csv`** (colonnes séparées par des points-virgules `;`)
 
