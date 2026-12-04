@@ -260,7 +260,7 @@ void ajouterVehiculeAccident(pAvl a, Vehicule* v){
 		a->vehicule = v;
 	}
 }
-pAvl ajouterAccident(pAvl a, const char* cle, int *h){
+pAvl ajouterAccident(pAvl a, lon long cle, int *h){
 	if(a==NULL){
 		*h=1;
 		return creerNoeudAvl(cle);
@@ -293,7 +293,7 @@ pAvl ajouterAccident(pAvl a, const char* cle, int *h){
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
 
-pAvl rechercheAccident(pAvl a, const char* cle){
+pAvl rechercheAccident(pAvl a, long long cle){
     if(a == NULL){
         return NULL;
     }
@@ -302,7 +302,7 @@ pAvl rechercheAccident(pAvl a, const char* cle){
         return a;
     }
 
-    else if(cle < a->collision_annee) < 0){ // premier inferieur à deuxième donc chercher dans sous arbre gauche
+    else if(cle < a->collision_annee)){ // premier inferieur à deuxième donc chercher dans sous arbre gauche
         return rechercheAccident(a->fg, cle);
     }
 
@@ -322,14 +322,14 @@ Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule){
 
 // affichage des informations
 
-void afficherDonnees(pAVl a){
+void afficherDonnees(pAvl a){
 
 	if(a==NULL){
 		printf("Accident non trouvé\n");
 		return;
 	}
 
-	printf("ACCIDENT %d", a->collision_annee);
+	printf("ACCIDENT %lld\n", a->collision_annee);
 
 	Vehicule* v=a->vehicule;
 	while(v!=NULL){
