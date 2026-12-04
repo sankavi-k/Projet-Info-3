@@ -202,7 +202,7 @@ int lireligneCSV(FILE* f, LigneCSV* ligne){
 // met les informations dans l'avl
 pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	long long cle;
-	cle = l.annee * 100000000LL + l.collision_id;
+	cle = l.annee * 100000000LL + ligne.collision_id;
 	
 	// accident
 	pAvl avl = rechercherAccident(a, cle);
@@ -216,7 +216,7 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	// vehicule
 	Vehicule* v=rechercherVehicule(avl->vehicule, l.vehicule_id);
 	if(v==NULL){
-		v=creerVehiculeA(l.vehicule_id, l.cause);
+		v=creerVehicule(l.vehicule_id, l.cause);
 		ajouterVehiculeAccident(avl,v);
 	}
 	else if(v->cause<=0 && l.cause>0){
@@ -231,7 +231,7 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	}
 	Victime* victime=creerVictime(age,l.genre, l.type, l.gravite);
 	ajouterVictimeVehicule(v, victime);
-	return a
+	return a;
 }
 
 // boucle pour faire tout le fichier et ensuite retourne l'avl
@@ -302,7 +302,7 @@ pAvl rechercheAccident(pAvl a, long long cle){
         return a;
     }
 
-    else if(cle < a->collision_annee)){ // premier inferieur à deuxième donc chercher dans sous arbre gauche
+    else if(cle < a->collision_annee){ // premier inferieur à deuxième donc chercher dans sous arbre gauche
         return rechercheAccident(a->fg, cle);
     }
 
@@ -313,7 +313,7 @@ pAvl rechercheAccident(pAvl a, long long cle){
 
 Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule){
 	while(v!=NULL){
-		if(strcmp(identifiant_vehicule, v->vehicule)==0){ // si identifiant du vehicuel trouvé et de celui cherché même
+		if(strcmp(identifiant_vehicule, v->vehicule_id)==0){ // si identifiant du vehicuel trouvé et de celui cherché même
 			return v;
 		}
 		v=v->suivant; // sinon passer au véhicule suivant de la liste chaînée
