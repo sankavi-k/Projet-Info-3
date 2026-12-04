@@ -71,7 +71,7 @@ pAvl rechercheAccident( pAvl a, long long cle );
 Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule);
 
 // affichage des informations
-void afficherDonnees(pAVl a);
+void afficherDonnees(pAvl a);
 
 // libérer la mémoire
 void libererAvl(pAvl a);
