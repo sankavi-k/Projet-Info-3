@@ -205,7 +205,7 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	cle = ligne.annee * 100000000LL + ligne.collision_id;
 	
 	// accident
-	pAvl avl = rechercherAccident(a, cle);
+	pAvl avl = rechercheAccident(a, cle);
 	if(avl==NULL){
 		int h=0;
 		a=ajouterAccident(a, cle, &h);
