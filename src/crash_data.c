@@ -334,7 +334,7 @@ void afficherDonnees(pAvl a){
 	while(v!=NULL){
 		printf("Identifiant du véhicule : %s\n", v->vehicule_id);
 		printf("Type de trajet : %d\n", v->cause);
-
+		printf(" \n");
 		Victime* vict=v->victime;
         int count=1;
 		while(vict!=NULL){
