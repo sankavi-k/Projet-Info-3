@@ -24,7 +24,7 @@ typedef struct Avl{
   long long collision_annee;
   Vehicule* vehicule;
   int equilibre;
-  struct Avl* fg
+  struct Avl* fg;
   struct Avl* fd;
 }Avl, * pAvl;
 
