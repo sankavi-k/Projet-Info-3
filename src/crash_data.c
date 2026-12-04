@@ -42,7 +42,7 @@ Vehicule* creerVehicule(const char* veh_id, int cause){
   return nouveau;
 }
 
-pAvl creerNoeudAvl(long long cle){
+pAvl creerNoeudAvl(int cle){
     pAvl nv = malloc(sizeof(Avl));
     if(nv==NULL){
         exit(1);
@@ -201,8 +201,8 @@ int lireligneCSV(FILE* f, LigneCSV* ligne){
 
 // met les informations dans l'avl
 pAvl traiter_Victime(pAvl a, LigneCSV ligne){
-	long long cle;
-	cle = ligne.annee * 100000000LL + ligne.collision_id;
+	int cle;
+	cle = ligne.annee * 100000000 + ligne.collision_id;
 	
 	// accident
 	pAvl avl = rechercheAccident(a, cle);
@@ -259,7 +259,7 @@ void ajouterVehiculeAccident(pAvl a, Vehicule* v){
 		a->vehicule = v;
 	}
 }
-pAvl ajouterAccident(pAvl a, long long cle, int *h){
+pAvl ajouterAccident(pAvl a, int cle, int *h){
 	if(a==NULL){
 		*h=1;
 		return creerNoeudAvl(cle);
@@ -292,7 +292,7 @@ pAvl ajouterAccident(pAvl a, long long cle, int *h){
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
 
-pAvl rechercheAccident(pAvl a, long long cle){
+pAvl rechercheAccident(pAvl a, int cle){
     if(a == NULL){
         return NULL;
     }
@@ -328,7 +328,7 @@ void afficherDonnees(pAvl a){
 		return;
 	}
 
-	printf("ACCIDENT %lld\n", a->collision_annee);
+	printf("ACCIDENT %d\n", a->collision_annee);
 
 	Vehicule* v=a->vehicule;
 	while(v!=NULL){
@@ -336,12 +336,15 @@ void afficherDonnees(pAvl a){
 		printf("Type de trajet : %d\n", v->cause);
 
 		Victime* vict=v->victime;
+        int count=0;
 		while(vict!=NULL){
+            printf("Victime %d :\n", count);
 			printf(" Age : %d ans \n", vict->age);
-			printf(" Genre : %d\n", vict->genre);
-			printf("Type : %d\n", vict->type);
-			printf(" Gravité : %d\n", vict->gravite);
+			printf(" Genre : %d \n", vict->genre);
+			printf(" Type : %d \n", vict->type);
+			printf(" Gravité : %d \n", vict->gravite);
 			printf(" \n");
+            count ++;
 			vict=vict->suivant;
 		}
 		v=v->suivant;
