@@ -148,18 +148,18 @@ pAvl DoubleRotationDroite(pAvl a){
 pAvl equilibrerAVL(pAvl a){
     if(a->equilibre >= 2){ // Sous-arbre droit plus profond
         if(a->fd->equilibre >= 0){
-          return rotationGauche(a);
+          return RotationGauche(a);
         }
         else{
-          return doubleRotationGauche(a);
+          return DoubleRotationGauche(a);
         }
     }
     else if(a->equilibre <= -2){ // Sous-arbre gauche plus profond
         if(a->fg->equilibre <= 0){
-          return rotationDroite(a);
+          return RotationDroite(a);
         }
         else{
-          return doubleRotationDroite(a);
+          return DoubleRotationDroite(a);
         }
     }
     return a;
@@ -178,7 +178,7 @@ pAvl lecture_fichier(const char* nomFichier){
 	}
 	
 	char entete[100]; // enlève la première ligne du fichier
-    fgets(entete, 100, f); 
+    fgets(entete, 100, fichier); 
 
 	pAvl a = constructionAVL(fichier);
 	
@@ -191,34 +191,37 @@ pAvl lecture_fichier(const char* nomFichier){
 
 // sauvegarde des 9 informations
 int lireligneCSV(FILE* f, LigneCSV* ligne){
-	int nombre_information=fscanf(f,"%d;%d;%29[^;];%d;%d;%d;%d;%d;%d", &ligne->annee, &ligne->collision_id, ligne->vehicule_id, &ligne->position, &ligne->type, &ligne->genre, &ligne->date_naissance, &ligne->cause);
+	int nombre_information=fscanf(f,"%d;%d;%29[^;];%d;%d;%d;%d;%d;%d", &ligne->annee, &ligne->collision_id, ligne->vehicule_id, &ligne->position, &ligne->type, &ligne->gravite, &ligne->genre, &ligne->date_naissance, &ligne->cause);
 	return nombre_information;
 }
 
 // met les informations dans l'avl
 pAvl traiter_Victime(pAvl a, LigneCSV ligne){
-	int cle;
-	sprintf(cle, "%d%d", l.annee, l.collision_id);
+	long long cle;
+	cle = l.annee * 100000000LL + l.collision_id;
+	
 	// accident
-	pAvl avl = rechercherAccident(a, cle, &h);
+	pAvl avl = rechercherAccident(a, cle);
 	if(avl==NULL){
 		int h=0;
 		créernoeudAVL ??
 		a=ajouterAccident(a, cle, &h);
 		avl=rechercheAccident(a, cle);
 	}
+	
 	// vehicule
-	Vehicule* v=rechercherVehicule(a->vehicule, l.vehicule_id);
+	Vehicule* v=rechercherVehicule(avl->vehicule, l.vehicule_id);
 	if(v==NULL){
 		v=creerVehiculeA(l.vehicule_id, l.cause);
-		ajouterVehiculeAccident(a,v);
+		ajouterVehiculeAccident(avl,v);
 	}
 	else if(v->cause<=0 && l.cause>0){
 		v->cause=l.cause;
 	}
+	
 	// victime
 	
-	int age;
+	int age=-1;
 	if(l.date_naissance>0){
 		age=l.annee-l.date_naissance;
 	}
@@ -258,11 +261,11 @@ pAvl ajouterAccident(pAvl a, const char* cle, int *h){
 		*h=1;
 		return creerNoeudAvl(cle);
 	}
-	else if(strcmp(cle, a->collision) < 0){
+	else if(cle < a->collision_annee){
 		a->fg=ajouterAccident(a->fg, cle, h);
 		*h=-*h;
 	}
-	else if(strcmp(cle, a->collision) > 0){
+	else if(cle > a->collision_annee){
 		a->fd=ajouterAccident(a->fd, cle, h);
 	}
 	else{
@@ -291,11 +294,11 @@ pAvl rechercheAccident(pAvl a, const char* cle){
         return NULL;
     }
 
-    else if(strcmp(cle, a->collision) == 0){ // pareil=trouvé donc retourne adresse
+    else if(cle == a->collision_annee){ // pareil=trouvé donc retourne adresse
         return a;
     }
 
-    else if(strcmp(cle, a->collision) < 0){ // premier inferieur à deuxième donc chercher dans sous arbre gauche
+    else if(cle < a->collision_annee) < 0){ // premier inferieur à deuxième donc chercher dans sous arbre gauche
         return rechercheAccident(a->fg, cle);
     }
 
@@ -326,15 +329,16 @@ void afficherDonnees(pAVl a){
 
 	Vehicule* v=a->vehicule;
 	while(v!=NULL){
-		printf("Vehicule identifiant : %s/n", v->vehicule_id);
-		printf("Type de trajet : %d/n", v->cause);
+		printf("Identifiant du véhicule : %s\n", v->vehicule_id);
+		printf("Type de trajet : %d\n", v->cause);
 
 		Victime* vict=v->victime;
 		while(vict!=NULL){
-			printf(" Age : %d/n", vict->age);
-			printf(" Genre : %d/n", vict->genre);
-			printf(" Gravité : %d/n", vict->gravite);
-			printf(" /n");
+			printf(" Age : %d ans \n", vict->age);
+			printf(" Genre : %d\n", vict->genre);
+			printf("Type : %d\n", vict->type);
+			printf(" Gravité : %d\n", vict->gravite);
+			printf(" \n");
 			vict=vict->suivant;
 		}
 		v=v->suivant;
@@ -364,6 +368,4 @@ void libererAvl(pAvl a){
     }
 }
 
-// menu 
-// main
 
