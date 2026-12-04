@@ -168,7 +168,7 @@ pAvl equilibrerAVL(pAvl a){
 // permet d'ouvrir le fichier et transmettre 
 pAvl lecture_fichier(const char* nomFichier){
 	
-	FILE* fichier = NULL
+	FILE* fichier = NULL;
 	fichier = fopen(nomFichier,"r");
 	if(fichier==NULL){
 		printf("Ouverture du fichier impossible");
