@@ -240,7 +240,7 @@ pAvl constructionAVL(FILE* f){
 	LigneCSV ligne;
 	int information;
 	while( (information=lireligneCSV(f, &ligne)) == 9 ){
-		a=traiterVictime(a, ligne);
+		a=traiter_Victime(a, ligne);
 	}
 	return a;
 }
