@@ -231,7 +231,7 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 }
 
 // boucle pour faire tout le fichier et ensuite retourne l'avl
-pAvl constructionAVL(File* f){
+pAvl constructionAVL(FILE* f){
 	pAvl a= NULL;
 	LigneCSV ligne;
 	int information;
