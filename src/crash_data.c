@@ -215,20 +215,20 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	// vehicule
 	Vehicule* v=rechercherVehicule(avl->vehicule, l.vehicule_id);
 	if(v==NULL){
-		v=creerVehicule(l.vehicule_id, l.cause);
+		v=creerVehicule(ligne.vehicule_id, ligne.cause);
 		ajouterVehiculeAccident(avl,v);
 	}
-	else if(v->cause<=0 && l.cause>0){
-		v->cause=l.cause;
+	else if(v->cause<=0 && ligne.cause>0){
+		v->cause=ligne.cause;
 	}
 	
 	// victime
 	
 	int age=-1;
 	if(l.date_naissance>0){
-		age=l.annee-l.date_naissance;
+		age=ligne.annee-ligne.date_naissance;
 	}
-	Victime* victime=creerVictime(age,l.genre, l.type, l.gravite);
+	Victime* victime=creerVictime(age,ligne.genre, ligne.type, ligne.gravite);
 	ajouterVictimeVehicule(v, victime);
 	return a;
 }
