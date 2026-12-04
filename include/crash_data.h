@@ -63,7 +63,7 @@ pAvl equilibrerAvl(pAvl a);
 pAvl lecture_fichier(const char* nomFichier);
 int lireligneCSV(FILE* f, LigneCSV* ligne);
 pAvl traiter_Victime(pAvl a, LigneCSV l);
-pAvl constructionAVL(FILE* f)
+pAvl constructionAVL(FILE* f);
 
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
 void ajouterVehiculeAccident(pAvl a, Vehicule* v);
