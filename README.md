@@ -12,23 +12,23 @@ Avant de compiler, assurez-vous de disposer des éléments suivants :
 * Un fichier de données au format **`.csv`** (colonnes séparées par des points-virgules `;`)
 
 ### Arborescence attendue du projet
-projet_accident/
-├── include/
-│   ├── age_data.h      # Structures et prototypes pour la pyramide des âges (liste chaînée)
-│   ├── crash_data.h    # Structures et prototypes pour la recherche d'accidents (AVL)
-│   ├── interface.h     # Gestion des arguments et aiguillage des menus
-│   └── year_data.h     # Structures et prototypes pour les statistiques annuelles (tableau)
-├── src/
-│   ├── age_data.c      # Implémentation du mode AGE_DATA
-│   ├── crash_data.c    # Implémentation de l'AVL et des listes chaînées véhicules/victimes
-│   ├── interface.c     # Parsing CSV et interface utilisateur en ligne de commande
-│   ├── main.c          # Point d'entrée du programme
-│   └── year_data.c     # Implémentation du mode YEAR_DATA et des bonus (pire/meilleure année)
-├── Makefile            # Script de compilation automatique
-└── README.md           # Documentation du projet
+```text
+### Arborescence attendue du projet
 
----
-
+* **`include/`** (Fichiers d'en-tête)
+  * `age_data.h` : Structures et prototypes pour la pyramide des âges (liste chaînée)
+  * `crash_data.h` : Structures et prototypes pour la recherche d'accidents (AVL)
+  * `interface.h` : Gestion des arguments et aiguillage des menus
+  * `year_data.h` : Structures et prototypes pour les statistiques annuelles (tableau)
+* **`src/`** (Fichiers sources)
+  * `age_data.c` : Implémentation du mode `AGE_DATA`
+  * `crash_data.c` : Implémentation de l'AVL et des listes chaînées véhicules/victimes
+  * `interface.c` : Parsing CSV et interface utilisateur en ligne de commande
+  * `main.c` : Point d'entrée du programme
+  * `year_data.c` : Implémentation du mode `YEAR_DATA` et des bonus (pire/meilleure année)
+* **`Makefile`** : Script de compilation automatique
+* **`README.md`** : Documentation du projet
+```
 ## 2. Instructions pour compiler le projet
 
 La compilation est entièrement automatisée via le `Makefile` fourni à la racine du dépôt. Il compile les fichiers sources situés dans `src/` avec les options `-Wall -Wextra -std=c99 -g -Iinclude`, génère les fichiers objets dans `obj/` et crée l'exécutable `crashTech.exe` (ou `crashTech` sous Linux/macOS).
