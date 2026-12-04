@@ -43,10 +43,6 @@ Ouvrez un terminal à la racine du dossier du projet et utilisez les commandes s
 
 * **Forcer une recompilation complète depuis zéro :**
   * `make rebuild` (ou `mingw32-make rebuild` sous Windows)
-
-* **Compilation manuelle (alternative sans `make`) :**
-  * `gcc -Wall -Wextra -std=c99 -Iinclude src/*.c -o crashTech`
-
 ---
 
 ## 3. Instructions pour exécuter le programme
