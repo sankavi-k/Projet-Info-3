@@ -213,7 +213,7 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	}
 	
 	// vehicule
-	Vehicule* v=rechercherVehicule(avl->vehicule, l.vehicule_id);
+	Vehicule* v=rechercherVehicule(avl->vehicule, ligne.vehicule_id);
 	if(v==NULL){
 		v=creerVehicule(ligne.vehicule_id, ligne.cause);
 		ajouterVehiculeAccident(avl,v);
