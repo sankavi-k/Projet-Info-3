@@ -11,10 +11,7 @@ Avant de compiler, assurez-vous de disposer des éléments suivants :
 * L'utilitaire **`make`** (ou `mingw32-make` sous Windows)
 * Un fichier de données au format **`.csv`** (colonnes séparées par des points-virgules `;`)
 
-### Arborescence attendue du projet
-```text
-### Arborescence attendue du projet
-
+### Arborescence du projet
 * **`include/`** (Fichiers d'en-tête)
   * `age_data.h` : Structures et prototypes pour la pyramide des âges (liste chaînée)
   * `crash_data.h` : Structures et prototypes pour la recherche d'accidents (AVL)
@@ -28,7 +25,9 @@ Avant de compiler, assurez-vous de disposer des éléments suivants :
   * `year_data.c` : Implémentation du mode `YEAR_DATA` et des bonus (pire/meilleure année)
 * **`Makefile`** : Script de compilation automatique
 * **`README.md`** : Documentation du projet
-```
+
+---
+
 ## 2. Instructions pour compiler le projet
 
 La compilation est entièrement automatisée via le `Makefile` fourni à la racine du dépôt. Il compile les fichiers sources situés dans `src/` avec les options `-Wall -Wextra -std=c99 -g -Iinclude`, génère les fichiers objets dans `obj/` et crée l'exécutable `crashTech.exe` (ou `crashTech` sous Linux/macOS).
@@ -103,4 +102,10 @@ Le programme s'exécute en ligne de commande en lui passant **obligatoirement 2 
 
 ---
 
+## 6. Auteurs
+
 Projet réalisé en trinôme — **CY Tech Pré-ING2 (2026-2027)**
+* Membre 1 : Module `YEAR_DATA` & `Makefile`
+* Membre 2 : Module `AGE_DATA`
+* Membre 3 : Module `CRASH_DATA` (AVL) & `interface`
+```[cite: 1, 2, 3, 4, 5, 6, 7, 8]
