@@ -260,7 +260,7 @@ void ajouterVehiculeAccident(pAvl a, Vehicule* v){
 		a->vehicule = v;
 	}
 }
-pAvl ajouterAccident(pAvl a, lon long cle, int *h){
+pAvl ajouterAccident(pAvl a, long long cle, int *h){
 	if(a==NULL){
 		*h=1;
 		return creerNoeudAvl(cle);
