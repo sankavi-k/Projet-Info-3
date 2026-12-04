@@ -49,7 +49,7 @@ pAvl creerNoeudAvl(long long cle);
 int max(int a, int b);
 int min(int a, int b);
 int minn(int a, int b, int c);
-int maxx(int a, int b, int c)
+int maxx(int a, int b, int c);
 pAvl RotationGauche(pAvl a);
 pAvl RotationDroite(pAvl a);
 pAvl DoubleRotationGauche(pAvl a);
