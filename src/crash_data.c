@@ -336,7 +336,7 @@ void afficherDonnees(pAvl a){
 		printf("Type de trajet : %d\n", v->cause);
 
 		Victime* vict=v->victime;
-        int count=0;
+        int count=1;
 		while(vict!=NULL){
             printf("Victime %d :\n", count);
 			printf(" Age : %d ans \n", vict->age);
