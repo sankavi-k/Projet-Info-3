@@ -67,7 +67,7 @@ pAvl constructionAVL(FILE* f);
 
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
 void ajouterVehiculeAccident(pAvl a, Vehicule* v);
-pAvl* ajouterAccident(pAvl a, long long cle, int *h);
+pAvl ajouterAccident(pAvl a, long long cle, int *h);
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
 pAvl rechercheAccident( pAvl a, long long cle );
