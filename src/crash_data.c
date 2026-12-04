@@ -25,7 +25,7 @@ Victime* creerVictime(int a, int b, int c, int d){
 
 Vehicule* creerVehicule(const char* veh_id, int cause){
   if(veh_id == NULL || strlen(veh_id) >= SIZE){
-    fprintf(stderr, "Identifiant vehicule invalide\n");
+    fprintf(stderr, "Identifiant vehicule invalide\n"); // affiche un message d'erreur à la sortie
     exit(1);
   }	
   Vehicule* nouveau = malloc(sizeof(Vehicule));
@@ -178,7 +178,11 @@ pAvl lecture_fichier(const char* nomFichier){
 	}
 	
 	char entete[100]; // enlève la première ligne du fichier
-    fgets(entete, 100, fichier); 
+    if(fgets(entete, 100, fichier)==NULL){
+		printf("erreur:fichier vide");
+		fclose(fichier);
+		exit(1);
+	}
 
 	pAvl a = constructionAVL(fichier);
 	
