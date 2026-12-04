@@ -168,9 +168,33 @@ pAvl equilibrerAVL(pAvl a){
     return a;
 }
 
+// permet d'ouvrir le fichier et transmettre 
+pAvl lecture_fichier(const char* nomFichier){
+	
+	FILE* fichier = NULL
+	fichier = fopen(nomFichier,"r");
+	if(fichier==NULL){
+		printf("Ouverture du fichier impossible");
+		printf("code d'erreur = %d \n", errno );
+		printf("Message d'erreur = %s \n", strerror(errno) );
+		exit(1);
+	}
+	
+	char entete[100]; // enlève la première ligne du fichier
+    fgets(entete, 100, f); 
+
+	pAvl a = constructionAVL(fichier);
+	
+	fclose(fichier);
+	
+	return a;
+	
+}
+
+
 // sauvegarde des 9 informations
-int lireligneCSV(File* f, LigneCSV* ligne){
-	int nombre_information=fscanf(f,"%d;%d;%d;%d;%d;%d;%d;%d;%d", &ligne->annee, &ligne->collision_id, &ligne->vehicule_id, &ligne->position, &ligne->type, &ligne->genre, &ligne->date_naissance, &ligne->cause);
+int lireligneCSV(FILE* f, LigneCSV* ligne){
+	int nombre_information=fscanf(f,"%d;%d;%29[^;];%d;%d;%d;%d;%d;%d", &ligne->annee, &ligne->collision_id, ligne->vehicule_id, &ligne->position, &ligne->type, &ligne->genre, &ligne->date_naissance, &ligne->cause);
 	return nombre_information;
 }
 
@@ -179,7 +203,7 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	int cle;
 	sprintf(cle, "%d%d", l.annee, l.collision_id);
 	// accident
-	pAvl avl = rechercherAccident(a, cle, &h);// d'ou vient le h ?
+	pAvl avl = rechercherAccident(a, cle, &h);
 	if(avl==NULL){
 		int h=0;
 		créernoeudAVL ??
@@ -206,20 +230,17 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	return a
 }
 
-// répète le processus pour tout le fichier
+// boucle pour faire tout le fichier et ensuite retourne l'avl
 pAvl constructionAVL(File* f){
 	pAvl a= NULL;
 	LigneCSV ligne;
 	int information;
-	while( (information=lireligneCSV(f, &ligne) == 9 ){
+	while( (information=lireligneCSV(f, &ligne)) == 9 ){
 		a=traiterVictime(a, ligne);
 	}
 	return a;
 }
 
-// rassemble toutes les fonctions et passer de fichier à avl
-pAvl lecture_fichier(){
-}
 
 
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic){
