@@ -13,7 +13,7 @@ typedef struct Victime{
 
 // liste chaînée des véhicules
 typedef struct Vehicule{ 
-  char* vehicule_id[SIZE];
+  char vehicule_id[SIZE];
   int cause;
   Victime* victime;
   struct Vehicule* suivant;
