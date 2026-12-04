@@ -225,7 +225,7 @@ pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	// victime
 	
 	int age=-1;
-	if(l.date_naissance>0){
+	if(ligne.date_naissance>0){
 		age=ligne.annee-ligne.date_naissance;
 	}
 	Victime* victime=creerVictime(age,ligne.genre, ligne.type, ligne.gravite);
