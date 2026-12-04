@@ -202,13 +202,12 @@ int lireligneCSV(FILE* f, LigneCSV* ligne){
 // met les informations dans l'avl
 pAvl traiter_Victime(pAvl a, LigneCSV ligne){
 	long long cle;
-	cle = l.annee * 100000000LL + ligne.collision_id;
+	cle = ligne.annee * 100000000LL + ligne.collision_id;
 	
 	// accident
 	pAvl avl = rechercherAccident(a, cle);
 	if(avl==NULL){
 		int h=0;
-		créernoeudAVL ??
 		a=ajouterAccident(a, cle, &h);
 		avl=rechercheAccident(a, cle);
 	}
