@@ -326,20 +326,94 @@ void afficherDonnees(pAvl a){
 	}
 
 	printf(BLEU"ACCIDENT %lld\n"RESET, a->collision_annee);
+    printf(" \n");
 
 	Vehicule* v=a->vehicule;
 	while(v!=NULL){
 		printf(VERT"Identifiant du vehicule : %s\n"RESET, v->vehicule_id);
-		printf(VERT"Type de trajet : %d\n"RESET, v->cause);
+		printf(VERT"Type de trajet : "RESET);
+        switch(v->cause){
+            case -1:
+            case 0:
+                printf("Non renseigne\n");
+                break;
+            case 1:
+                printf("Domicile - travail\n");
+                break;
+            case 2:
+                printf("Domicile - ecole\n");
+                break;
+            case 3:
+                printf("Courses\n");
+                break;
+            case 4:
+                printf("Deplacement professionnel\n");
+                break;
+            case 5:
+                printf("Loisirs\n");
+                break;
+            default:
+                printf("Autres\n");
+                break;
+        }
 		printf(" \n");
 		Victime* vict=v->victime;
         int count=1;
 		while(vict!=NULL){
-            printf(MAGENTA"Victime %d :\n"RESET, count);
-			printf(" Age : %d ans \n", vict->age);
-			printf(" Genre : %d \n", vict->genre);
-			printf(" Type : %d \n", vict->type);
-			printf(" Gravite : %d \n", vict->gravite);
+
+            printf(VERT"Victime %d :\n"RESET, count);
+            
+            printf(VERT" Age : "RESET);
+			if(vict->age < 0){
+                printf("Non renseigne\n");
+            }
+            else{
+                printf("%d ans\n", vict->age);
+            }
+            printf(VERT" Genre : "RESET);
+            if(vict->genre == 1){
+                printf("Masculin\n");
+            }
+            else if(vict->genre == 2){
+                printf("Feminin\n");
+            }
+            else{
+                printf("Autre\n");
+            }
+
+			printf(VERT" Type : "RESET);
+            switch(vict->type){
+                case 1:
+                    printf("Conducteur\n");
+                    break;
+                case 2:
+                    printf("Passager\n");
+                    break;
+                case 3:
+                    printf("Pieton\n");
+                    break;
+                default:
+                    printf("Inconnu\n");
+                    break;
+            }
+			printf(VERT" Gravite : "RESET);
+            switch(vict->gravite){
+                case 1:
+                    printf("Indemne\n" );
+                    break;
+                case 2:
+                    printf("Tue\n" );
+                    break;
+                case 3:
+                    printf("Blesse grave\n" );
+                    break;
+                case 4:
+                    printf("Blesse leger\n" );
+                    break;
+                default:
+                    printf("Non renseignee\n");
+                    break;
+            }
 			printf(" \n");
             count ++;
 			vict=vict->suivant;
