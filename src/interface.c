@@ -110,7 +110,7 @@ void lancerProgramme(int argc, char* argv[]){
                 continue;
             }
 
-            long cle = (long)anneeRecherche * 100000000LL + idRecherche;
+            long long cle = (long)anneeRecherche * 100000000LL + idRecherche;
             pAvl resultat = rechercheAccident(racine, cle);
             if(resultat != NULL){
                 afficherDonnees(resultat);
