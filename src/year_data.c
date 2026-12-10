@@ -47,7 +47,7 @@ void afficherAnnee(StatAnnee tab[], int anneeChoisie){
         printf("Annee invalide\n");
         return;
     }
-    printf("\n=========== STATISTIQUES %d ===========\n", anneeChoisie);
+    printf(BLEU"\n=========== STATISTIQUES %d ===========\n"RESET, anneeChoisie);
     printf("Nombre d'accidents : %d\n", tab[indice].nbAccidents);
     printf("Nombre d'indemnes : %d\n", tab[indice].nbIndemnes);
     printf("Nombre de morts : %d\n", tab[indice].nbMorts);
