@@ -335,11 +335,11 @@ void afficherDonnees(pAvl a){
 		Victime* vict=v->victime;
         int count=1;
 		while(vict!=NULL){
-            printf(VERT"Victime %d :\n"RESET, count);
-			printf(VERT" Age : %d ans \n"RESET, vict->age);
-			printf(VERT" Genre : %d \n"RESET, vict->genre);
-			printf(VERT" Type : %d \n"RESET, vict->type);
-			printf(VERT" Gravite : %d \n"RESET, vict->gravite);
+            printf(MAGENTA"Victime %d :\n"RESET, count);
+			printf(" Age : %d ans \n", vict->age);
+			printf(" Genre : %d \n", vict->genre);
+			printf(" Type : %d \n", vict->type);
+			printf(" Gravite : %d \n", vict->gravite);
 			printf(" \n");
             count ++;
 			vict=vict->suivant;
