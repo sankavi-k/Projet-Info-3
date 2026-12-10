@@ -24,7 +24,7 @@ typedef struct Vehicule{
 
 // représente les accidents du tableau = noeud de l'avl
 typedef struct Avl{ 
-  int collision_annee;
+  long long collision_annee;
   Vehicule* vehicule;
   int equilibre;
   struct Avl* fg;
