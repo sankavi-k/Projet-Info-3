@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #define LARGEUR_BARRE 40
+#include "couleurs.h"
 
 Age *creerAge(int age){
     Age* nouveau = malloc(sizeof(Age));
