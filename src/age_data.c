@@ -164,7 +164,7 @@ void afficherPyramide(Age *tete, int mode, int filtreGenre, int filtreType){
     }
 
     // 2. En-tête de la pyramide
-    printf("\nPyramide des ages");
+    printf(BLEU"\nPyramide des ages"RESET);
     if(mode == 1){
         printf(" par genre");
     }
