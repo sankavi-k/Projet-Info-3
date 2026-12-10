@@ -57,7 +57,7 @@ pAvl RotationGauche(pAvl a);
 pAvl RotationDroite(pAvl a);
 pAvl DoubleRotationGauche(pAvl a);
 pAvl DoubleRotationDroite(pAvl a);
-pAvl equilibrerAvl(pAvl a);
+pAvl equilibrerAVL(pAvl a);
 
 // ajouter les données fichiers dans l'arbre 
 pAvl lecture_fichier(const char* nomFichier);
