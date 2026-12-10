@@ -325,7 +325,7 @@ void afficherDonnees(pAvl a){
 		return;
 	}
 
-	printf(BLEU"ACCIDENT %d\n"RESET, a->collision_annee);
+	printf(BLEU"ACCIDENT %lld\n"RESET, a->collision_annee);
 
 	Vehicule* v=a->vehicule;
 	while(v!=NULL){
