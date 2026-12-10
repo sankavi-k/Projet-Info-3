@@ -86,7 +86,7 @@ void pireAnnee(StatAnnee tab[]){
             pire = i;
         }
     }
-    printf("\n--- PIRE ANNEE (Plus d'accidents) ---\n");
+    printf(ROUGE"\n--- PIRE ANNEE (Plus d'accidents) ---\n"RESET);
     printf("Annee : %d\n", tab[pire].annee);
     printf("Nombre d'accidents : %d\n", tab[pire].nbAccidents);
     printf("Nombre de morts : %d\n", tab[pire].nbMorts);
@@ -100,7 +100,7 @@ void meilleurAnnee(StatAnnee tab[]){
             meilleur = i;
         }
     }
-    printf("\n--- MEILLEURE ANNEE (Moins d'accidents) ---\n");
+    printf(VERT"\n--- MEILLEURE ANNEE (Moins d'accidents) ---\n"RESET);
     printf("Annee : %d\n", tab[meilleur].annee);
     printf("Nombre d'accidents : %d\n", tab[meilleur].nbAccidents);
     printf("Nombre de morts : %d\n", tab[meilleur].nbMorts);
