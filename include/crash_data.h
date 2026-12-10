@@ -46,7 +46,7 @@ typedef struct {
 // permet de créer victime, véhicule et noeud
 Victime* creerVictime(int a, int b, int c, int d);
 Vehicule* creerVehicule(const char* veh_id, int cause);
-pAvl creerNoeudAvl(int cle);
+pAvl creerNoeudAvl(long long cle);
 
 // équilibrage de l'avl 
 int max(int a, int b);
@@ -67,10 +67,10 @@ pAvl constructionAVL(FILE* f);
 
 void ajouterVictimeVehicule(Vehicule* v, Victime* vic);
 void ajouterVehiculeAccident(pAvl a, Vehicule* v);
-pAvl ajouterAccident(pAvl a, int cle, int *h);
+pAvl ajouterAccident(pAvl a, long long cle, int *h);
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
-pAvl rechercheAccident( pAvl a, int cle );
+pAvl rechercheAccident( pAvl a, long long cle );
 Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule);
 
 // affichage des informations
