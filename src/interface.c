@@ -102,6 +102,10 @@ void lancerProgramme(int argc, char* argv[]){
             if(anneeRecherche == 0){
                 break;
             }
+            if(anneeRecherche < 2005 || anneeRecherche > 2024){
+                printf("Annee invalide\n");
+                continue;
+            }    
 
             printf("Entrez le numero de collision (collision_id) : ");
             if(scanf("%d", &idRecherche) != 1){
