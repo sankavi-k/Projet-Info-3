@@ -39,7 +39,7 @@ Vehicule* creerVehicule(const char* veh_id, int cause){
   return nouveau;
 }
 
-pAvl creerNoeudAvl(int cle){
+pAvl creerNoeudAvl(long long cle){
     pAvl nv = malloc(sizeof(Avl));
     if(nv==NULL){
         exit(1);
@@ -256,7 +256,7 @@ void ajouterVehiculeAccident(pAvl a, Vehicule* v){
 		a->vehicule = v;
 	}
 }
-pAvl ajouterAccident(pAvl a, int cle, int *h){
+pAvl ajouterAccident(pAvl a, long long cle, int *h){
 	if(a==NULL){
 		*h=1;
 		return creerNoeudAvl(cle);
@@ -289,7 +289,7 @@ pAvl ajouterAccident(pAvl a, int cle, int *h){
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
 
-pAvl rechercheAccident(pAvl a, int cle){
+pAvl rechercheAccident(pAvl a, long long cle){
     if(a == NULL){
         return NULL;
     }
