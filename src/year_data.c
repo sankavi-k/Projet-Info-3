@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "year_data.h" 
+#include "couleurs.h"
 
 // Initialiser un tableau de 20 cases
 void initialiserAnnees(StatAnnee tab[]){
