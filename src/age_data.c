@@ -193,7 +193,7 @@ void afficherPyramide(Age *tete, int mode, int filtreGenre, int filtreType){
             continue;
         }
 
-        printf("\n%d ans\n", a->age);
+        printf(VERT"\n%d ans\n"RESET, a->age);
 
         if(mode == 1){
             for(int g = debutGenre; g < finGenre; g++){
