@@ -325,21 +325,21 @@ void afficherDonnees(pAvl a){
 		return;
 	}
 
-	printf("ACCIDENT %d\n", a->collision_annee);
+	printf(BLEU"ACCIDENT %d\n"RESET, a->collision_annee);
 
 	Vehicule* v=a->vehicule;
 	while(v!=NULL){
-		printf("Identifiant du véhicule : %s\n", v->vehicule_id);
-		printf("Type de trajet : %d\n", v->cause);
+		printf(VERT"Identifiant du véhicule : %s\n"RESET, v->vehicule_id);
+		printf(VERT"Type de trajet : %d\n"RESET, v->cause);
 		printf(" \n");
 		Victime* vict=v->victime;
         int count=1;
 		while(vict!=NULL){
-            printf("Victime %d :\n", count);
-			printf(" Age : %d ans \n", vict->age);
-			printf(" Genre : %d \n", vict->genre);
-			printf(" Type : %d \n", vict->type);
-			printf(" Gravité : %d \n", vict->gravite);
+            printf(VERT"Victime %d :\n"RESET, count);
+			printf(VERT" Age : %d ans \n"RESET, vict->age);
+			printf(VERT" Genre : %d \n"RESET, vict->genre);
+			printf(VERT" Type : %d \n"RESET, vict->type);
+			printf(VERT" Gravité : %d \n"RESET, vict->gravite);
 			printf(" \n");
             count ++;
 			vict=vict->suivant;
