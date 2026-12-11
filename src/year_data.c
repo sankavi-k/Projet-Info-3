@@ -53,7 +53,7 @@ void afficherAnnee(StatAnnee tab[], int anneeChoisie){
     printf("Nombre de morts : %d\n", tab[indice].nbMorts);
     printf("Blesses graves : %d\n", tab[indice].nbBlessesGraves);
     printf("Blesses legers : %d\n", tab[indice].nbBlessesLegers);
-    printf("=======================================\n\n");
+    printf(BLEU"=======================================\n\n"RESET);
 }
 
 void menuYearData(StatAnnee tab[]){
