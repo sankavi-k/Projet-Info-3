@@ -94,9 +94,14 @@ void lancerProgramme(int argc, char* argv[]){
         while(anneeRecherche != 0){
             printf("\n--- RECHERCHE D'UN ACCIDENT ---\n");
             printf("Entrez l'annee (2005-2024) ou 0 pour quitter : ");
-            if(scanf("%d", &anneeRecherche) != 1){
+            int saisie = scanf("%d", &anneeRecherche);
+            if(saisie == EOF){
+                break;
+            }
+            if(saisie != 1){
                 printf("Mauvaise saisie\n");
-                while(getchar() != '\n');
+                int c;
+                while(c=getchar() != '\n'&& c != EOF);
                 continue;
             }
             if(anneeRecherche == 0){
@@ -108,9 +113,13 @@ void lancerProgramme(int argc, char* argv[]){
             }    
 
             printf("Entrez le numero de collision (collision_id) : ");
-            if(scanf("%d", &idRecherche) != 1){
+            saisie = scanf("%d", &idRecherche);
+            if(saisie == EOF){
+                break;
+            }
+            if(saisie != 1){
                 printf("Mauvaise saisie\n");
-                while(getchar() != '\n' && c != EOF);
+                while(c=getchar() != '\n' && c!=EOF);
                 continue;
             }
 
