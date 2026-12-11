@@ -110,7 +110,7 @@ void lancerProgramme(int argc, char* argv[]){
             printf("Entrez le numero de collision (collision_id) : ");
             if(scanf("%d", &idRecherche) != 1){
                 printf("Mauvaise saisie\n");
-                while(getchar() != '\n');
+                while(getchar() != '\n' && c != EOF);
                 continue;
             }
 
