@@ -90,7 +90,8 @@ void lancerProgramme(int argc, char* argv[]){
 
         int anneeRecherche = -1;
         int idRecherche = -1;
-
+        int c;
+        
         while(anneeRecherche != 0){
             printf("\n--- RECHERCHE D'UN ACCIDENT ---\n");
             printf("Entrez l'annee (2005-2024) ou 0 pour quitter : ");
@@ -100,8 +101,7 @@ void lancerProgramme(int argc, char* argv[]){
             }
             if(saisie != 1){
                 printf("Mauvaise saisie\n");
-                int c;
-                while(c=getchar() != '\n'&& c != EOF);
+                while((c=getchar()) != '\n'&& c != EOF);
                 continue;
             }
             if(anneeRecherche == 0){
@@ -119,10 +119,13 @@ void lancerProgramme(int argc, char* argv[]){
             }
             if(saisie != 1){
                 printf("Mauvaise saisie\n");
-                while(c=getchar() != '\n' && c!=EOF);
+                while((c=getchar()) != '\n' && c!=EOF);
                 continue;
             }
-
+            if(idRecherche < 0 || idRecherche > 99999999){
+                printf("Identifiant de collision invalide\n");
+                continue;
+            }
             long long cle = (long)anneeRecherche * 100000000LL + idRecherche;
             pAvl resultat = rechercheAccident(racine, cle);
             if(resultat != NULL){
