@@ -241,6 +241,12 @@ pAvl constructionAVL(FILE* f){
 	while( (information=lireligneCSV(f, &ligne)) == 9 ){
 		a=traiter_Victime(a, ligne);
 	}
+	if(information != EOF || ferror(f)){
+        fprintf(stderr, "Erreur de la lecture du fichier\n");
+        libererAvl(a);
+        fclose(f);
+        exit(1);
+    }
 	return a;
 }
 
