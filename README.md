@@ -3,12 +3,14 @@
 
 Présentation du projet : 
 
+
 Crash Tech est un programme développé en langage C qui permet d'analyser et de consulter les données liées aux accidents de la route à partir de fichiers CSV.
 
 Le programme propose trois modes différents : YEAR_DATA, AGE_DATA et CRASH_DATA.
 
 
 Organisation des dossiers : 
+
 
 include : fichiers d'en-tête (les fichiers .h).
 
@@ -25,6 +27,7 @@ README.md : donne les instructions du projet
 
 4. Compilation
 
+
 Pour compiler le programme ( permet de générée l'executable crashTech.exe ) :
 
 make
@@ -39,6 +42,7 @@ make rebuild
 
 
 Exécution : 
+
 
 Le programme prend deux arguments : le mode d'utilisation et le chemin du fichier CSV.
 
@@ -55,6 +59,7 @@ Exemples :
 
 Utilisation des modes : 
 
+
 YEAR_DATA
 
 Ce mode permet de consulter les statistiques des accidents de la route par année.
@@ -69,6 +74,7 @@ Ce mode permet de rechercher un accident à partir de son année et de son ident
 
 
 Auteurs : 
+
 
 Bouyzouran Inès
 
