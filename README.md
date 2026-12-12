@@ -32,7 +32,7 @@ Le programme propose trois modes différents : YEAR_DATA, AGE_DATA et CRASH_DATA
 
 ## **Compilation :**
 
-Ouvrir un terminal sous Windows
+Ouvrir un terminal
 
 - Pour compiler le programme ( permet de générée l'executable crashTech.exe ) :
 
