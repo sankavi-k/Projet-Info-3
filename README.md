@@ -32,7 +32,9 @@ Le programme propose trois modes différents : YEAR_DATA, AGE_DATA et CRASH_DATA
 
 ## **Compilation :**
 
-Ouvrir un terminal
+Ouvrir un terminal et déplacez-vous dans le dossier du projet :
+
+cd chemin/Projet-Info-3
 
 - Pour compiler le programme ( permet de générée l'executable crashTech.exe ) :
 
