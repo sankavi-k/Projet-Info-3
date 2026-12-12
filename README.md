@@ -21,9 +21,9 @@ Le programme propose trois modes différents : YEAR_DATA, AGE_DATA et CRASH_DATA
 
 - src : contient les fichiers sources (les fichiers .c)
 
-- csv : contient un fichier de données CSV.
+- csv : contient des fichiers de données CSV.
 
-- Makefile : permet d'automatiser la compilation.
+- Makefile (ou sur Windows : mingw32-make) : permet d'automatiser la compilation.
 
 - README.md : contient les instructions de compilation, d'exécution et d'utilisation du projet
 
@@ -36,15 +36,15 @@ Ouvrir un terminal sous Windows
 
 - Pour compiler le programme ( permet de générée l'executable crashTech.exe ) :
 
-make
+make (ou sur windows : mingw32-make)
 
 - Pour supprimer les fichiers générés avec la compilation :
 
-make clean
+make clean (ou sur windows : mingw32-make clean)
 
 - Pour effectuer une recompilation complète :
 
-make rebuild
+make rebuild (ou windows : mingw32-make rebuild )
 
 
 
