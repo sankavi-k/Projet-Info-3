@@ -34,15 +34,15 @@ Le programme propose trois modes différents : YEAR_DATA, AGE_DATA et CRASH_DATA
 
 Ouvrir un terminal sous Windows
 
-Pour compiler le programme ( permet de générée l'executable crashTech.exe ) :
+- Pour compiler le programme ( permet de générée l'executable crashTech.exe ) :
 
 make
 
-Pour supprimer les fichiers générés avec la compilation :
+- Pour supprimer les fichiers générés avec la compilation :
 
 make clean
 
-Pour effectuer une recompilation complète :
+- Pour effectuer une recompilation complète :
 
 make rebuild
 
@@ -52,7 +52,7 @@ make rebuild
 ## **Exécution :**
 
 
-Le programme prend deux arguments : le mode d'utilisation et le chemin du fichier CSV.
+Le programme prend deux arguments : le mode d'utilisation ( YEAR_DATA, AGE_DATA ou CRASH_DATA ) et le chemin du fichier CSV : 
 
 .\crashTech.exe <MODE> <fichier.csv>
 
