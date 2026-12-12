@@ -1,32 +1,33 @@
 # Projet-Info-3
 
 
-Présentation du projet : 
+**Présentation du projet :**
 
 
-Crash Tech est un programme développé en langage C qui permet d'analyser et de consulter les données liées aux accidents de la route à partir de fichiers CSV.
+Crash Tech est un programme développé en langage C qui permet d'analyser les données liées aux accidents de la route à partir de fichiers CSV.
 
 Le programme propose trois modes différents : YEAR_DATA, AGE_DATA et CRASH_DATA.
 
 
-Organisation des dossiers : 
+**Organisation des dossiers :**
 
 
-include : fichiers d'en-tête (les fichiers .h).
+- include : contient les fichiers d'en-tête (les fichiers .h).
 
-obj : fichiers objets (les fichiers .o), qui est généré automatiquement avec la compilation.
+- obj : contient les fichiers objets (les fichiers .o), qui est généré automatiquement avec la compilation.
 
-src : fichiers sources (les fichiers .c)
+- src : contient les fichiers sources (les fichiers .c)
 
-csv : fichiers de données CSV.
+- csv : contient un fichier de données CSV.
 
-Makefile : permet d'automatiser la compilation.
+- Makefile : permet d'automatiser la compilation.
 
-README.md : donne les instructions du projet
+- README.md : contient les instructions de compilation, d'exécution et d'utilisation du projet
 
 
-4. Compilation
+**Compilation : **
 
+Ouvrir un terminal sous Windows
 
 Pour compiler le programme ( permet de générée l'executable crashTech.exe ) :
 
@@ -41,7 +42,7 @@ Pour effectuer une recompilation complète :
 make rebuild
 
 
-Exécution : 
+**Exécution :**
 
 
 Le programme prend deux arguments : le mode d'utilisation et le chemin du fichier CSV.
@@ -57,23 +58,23 @@ Exemples :
 .\crashTech.exe CRASH_DATA csv/cy_crash_tech_small_sorted.csv
 
 
-Utilisation des modes : 
+**Utilisation des modes :**
 
 
-YEAR_DATA
+- YEAR_DATA
 
 Ce mode permet de consulter les statistiques des accidents de la route par année.
 
-AGE_DATA
+- AGE_DATA
 
 Ce mode permet de consulter la répartition des victimes selon leur âge à travers une pyramide des âges.
 
-CRASH_DATA
+- CRASH_DATA
 
 Ce mode permet de rechercher un accident à partir de son année et de son identifiant de collision.
 
 
-Auteurs : 
+**Auteurs :**
 
 
 Bouyzouran Inès
