@@ -7,7 +7,7 @@
 Age *creerAge(int age){
     Age* nouveau = malloc(sizeof(Age));
     if(nouveau==NULL){
-        printf("Erreur d'allocation mémoire");
+        printf("Erreur d'allocation memoire\n");
         return NULL;
     }
     nouveau->age = age;
@@ -85,6 +85,9 @@ void traiterAge(Age **tete, Victime *victime){
     Age *maillon = rechercherAge(*tete, victime->age);
     if(maillon == NULL){
         maillon = ajouterAge(tete, victime->age);
+        if(maillon == NULL){
+            return;
+        }
     }
 
     int idcGenre = victime->genre - 1;
@@ -93,8 +96,8 @@ void traiterAge(Age **tete, Victime *victime){
 }
 
 void afficherPyramide(Age *tete, int mode, int filtreGenre, int filtreType){
-    const char *genres[GENRE] = {"Hommes", "Femmes"};
-    const char *types[TYPE] = {"Conducteurs", "Passagers", "Pietons"};
+    char *genres[GENRE] = {"Hommes", "Femmes"};
+    char *types[TYPE] = {"Conducteurs", "Passagers", "Pietons"};
 
     if(mode < 1 || mode > 3 || filtreGenre < 0 || filtreGenre > GENRE ||
        filtreType < 0 || filtreType > TYPE){
@@ -178,8 +181,6 @@ void afficherPyramide(Age *tete, int mode, int filtreGenre, int filtreType){
         printf(" | %s", types[debutType]);
     }
     printf("\nPourcentages calcules sur %ld victimes selectionnees.\n", total);
-    printf("La plus longue barre (%d etoiles) represente %.2f %%.\n",
-           LARGEUR_BARRE, 100.0 * maximum / total);
 
     //3. Affichage âge par âge
     for(Age *a = tete; a != NULL; a = a->suivant){
@@ -233,11 +234,11 @@ void afficherPyramide(Age *tete, int mode, int filtreGenre, int filtreType){
         }
         else{ // mode == 3
             double pourcentage = 100.0 * totalAge / total;
-            int etoiles = (int)((double)totalAge * LARGEUR_BARRE / maximum + 0.5);
+            int etoiles = (double)totalAge * LARGEUR_BARRE / maximum + 0.5;
             if(totalAge > 0 && etoiles == 0){
                 etoiles = 1;
             }
-            printf("  %-12s %6.2f %% | ", "Selection", pourcentage);
+            printf("  %s %.2f %% | ", "Selection", pourcentage);
             for(int j = 0; j < etoiles; j++){
                 printf("*");
             }
@@ -253,16 +254,15 @@ void menuAgeData(Age *tete){
     int lecture;
     int caractere;
     if(tete == NULL){
-        printf("Aucune donnée d'âge à afficher.\n");
+        printf("Aucune donnee d'age a afficher\n");
         return;
     }
-
     do{
-        printf("\n--- Pyramide des âges ---\n");
+        printf("\n--- Pyramide des ages ---\n");
         printf("1. Afficher par genre\n");
         printf("2. Afficher par type d'usager\n");
-        printf("3. Afficher la répartition des âges pour un groupe filtré\n");
-        printf("0. Revenir au menu principal\n");
+        printf("3. Afficher la repartition des ages pour un groupe filtre\n");
+        printf("0. Quitter\n");
         printf("Votre choix : ");
 
         lecture = scanf("%d", &mode);
@@ -277,7 +277,7 @@ void menuAgeData(Age *tete){
         }
 
         if(mode == 0){
-            exit(6);
+            return; // on revient au programme principal, qui libere la liste (exit(6) l'en empechait)
         }
         if(mode < 1 || mode > 3){
             printf("Choisissez un mode entre 0 et 3.\n");
@@ -303,10 +303,10 @@ void menuAgeData(Age *tete){
 
         //le 0 permet de garder tous les types d'usagers
         do{
-            printf("Type (0 = tous, 1 = conducteur, 2 = passager, 3 = piéton) : ");
+            printf("Type (0 = tous, 1 = conducteur, 2 = passager, 3 = pieton) : ");
             lecture = scanf("%d", &filtreType);
             if(lecture == EOF){
-                exit(4);
+                return; // exit(4) empechait la liberation de la memoire
             }
             if(lecture != 1){
                 while((caractere = getchar()) != '\n' && caractere != EOF){

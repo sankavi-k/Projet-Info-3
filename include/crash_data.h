@@ -1,16 +1,17 @@
 #ifndef CRASH_DATA_H
 #define CRASH_DATA_H
-#define SIZE 30
+#define SIZE 4 // identifiant de vehicule : 3 caracteres + '\0'
+#define SIZE_CARAC 100
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 // liste chaînée des victimes 
 typedef struct Victime{ 
-  int age;
-  int genre;
-  int type;
-  int gravite;
+  signed char age;     // signed char = 1 octet (-1 si l'age est inconnu) : on economise la memoire
+  signed char genre;
+  signed char type;
+  signed char gravite;
   struct Victime* suivant;
 }Victime;
 
@@ -31,7 +32,7 @@ typedef struct Avl{
   struct Avl* fd;
 }Avl, * pAvl;
 
-typedef struct {
+typedef struct{
     int annee;
     int collision_id;
     char vehicule_id[SIZE];
@@ -41,11 +42,11 @@ typedef struct {
     int genre;
     int date_naissance;
     int cause;
-} LigneCSV;
+}LigneCSV;
 
 // permet de créer victime, véhicule et noeud
 Victime* creerVictime(int a, int b, int c, int d);
-Vehicule* creerVehicule(const char* veh_id, int cause);
+Vehicule* creerVehicule(char* veh_id, int cause);
 pAvl creerNoeudAvl(long long cle);
 
 // équilibrage de l'avl 
@@ -60,7 +61,7 @@ pAvl DoubleRotationDroite(pAvl a);
 pAvl equilibrerAVL(pAvl a);
 
 // ajouter les données fichiers dans l'arbre 
-pAvl lecture_fichier(const char* nomFichier);
+pAvl lecture_fichier(char* nomFichier);
 int lireligneCSV(FILE* f, LigneCSV* ligne);
 pAvl traiter_Victime(pAvl a, LigneCSV l);
 pAvl constructionAVL(FILE* f);
@@ -71,7 +72,7 @@ pAvl ajouterAccident(pAvl a, long long cle, int *h);
 
 // rechercher accident avec identifiant donnée par l'utilisateur 
 pAvl rechercheAccident( pAvl a, long long cle );
-Vehicule* rechercherVehicule(Vehicule* v, const char* identifiant_vehicule);
+Vehicule* rechercherVehicule(Vehicule* v, char* identifiant_vehicule);
 
 // affichage des informations
 void afficherDonnees(pAvl a);

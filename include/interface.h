@@ -6,7 +6,10 @@
 #define SIZE_FICHIER 2
 #define SIZE_PL 256
 
-// Fonction principale qui gère les arguments et aiguille vers le bon mode
+void sauterEntete(FILE* f);
+void executerModeYearData(FILE* f);
+void executerModeAgeData(FILE* f);
+void executerModeCrashData(char* nomFichier);
+//fonction principale qui gère les arguments et mene vers le bon mode
 void lancerProgramme(int argc, char* argv[]);
-
 #endif
